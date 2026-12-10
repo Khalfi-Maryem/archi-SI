@@ -86,4 +86,5 @@ public interface IVehiculeRepository extends JpaRepository<Vehicule, Long> {
             GROUP BY a.idAgence, a.nom
             """)
     List<NbVehiculesAgenceDTO> compterParAgence();
+
 }

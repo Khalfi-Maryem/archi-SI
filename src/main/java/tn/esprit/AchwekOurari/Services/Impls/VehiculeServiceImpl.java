@@ -2,6 +2,8 @@ package tn.esprit.AchwekOurari.Services.Impls;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.AchwekOurari.Repository.IAgenceRepository;
@@ -25,6 +27,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VehiculeServiceImpl implements IVehiculeServices {
@@ -230,5 +233,10 @@ public class VehiculeServiceImpl implements IVehiculeServices {
     @Override @Transactional(readOnly = true)
     public List<NbVehiculesAgenceDTO> compterParAgence() {
         return iVehiculeRepository.compterParAgence();
+    }
+    @Scheduled(cron= "0 30 8 * * 1")
+    @Override
+    public void Alert(){
+        log.info("alert");
     }
 }

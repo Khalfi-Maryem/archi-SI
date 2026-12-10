@@ -52,4 +52,6 @@ public interface IVehiculeServices {
     List<VehiculeResumeDTO> findJamaisReserves();
     List<VehiculeResumeDTO> findEnMaintenanceLe(LocalDate date);
     List<NbVehiculesAgenceDTO> compterParAgence();
+
+    void Alert();
 }
